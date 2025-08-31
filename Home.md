@@ -12,6 +12,7 @@ Eskema helps you define clear, maintainable validation logic for maps / JSON-lik
 
 1. A concise functional style (pure validator composition).
 2. A fluent builder pattern for large or evolving schemas.
+3. And an experimental class-based approach (_minimal_)
 
 Both styles interoperate—pick what reads best per module.
 
@@ -22,7 +23,6 @@ Both styles interoperate—pick what reads best per module.
 | Expressive constraints      | Rich built‑ins + composable combinators (`any`, `all`, `none`, `not`, `when`) |
 | Transformation + validation | First-class transformers (coercion, parsing, normalization) before checks     |
 | Helpful failure output      | Structured expectations with codes & data + customizable formatting           |
-| Performance                 | Allocation-aware internals, cached validators, short‑circuiting combinators   |
 | Async scenarios             | Seamless sync/async mixing—schema auto-upgrades to async when needed          |
 | Extensibility               | Simple primitives: implement a validator / transformer and plug it in         |
 
@@ -70,7 +70,6 @@ final userValidator = eskema({
 | Topic                                             | Purpose                                      |
 | ------------------------------------------------- | -------------------------------------------- |
 | [Getting Started](./Getting-Started.md)           | Minimal install + first validation           |
-| [Quick Start](./Quick-Start.md)                   | End‑to‑end walk‑through                      |
 | [Installation](./Installation.md)                 | Dependency & import patterns                 |
 | [Core Concepts](./Core-Concepts.md)               | Mental model: Result, Expectation, Validator |
 | [Philosophy & Design](./Philosophy-and-Design.md) | Goals & trade‑offs                           |
@@ -88,16 +87,16 @@ final userValidator = eskema({
 
 ## Guides & Recipes
 
-| Scenario                    | Guide                                                                                           |
-| --------------------------- | ----------------------------------------------------------------------------------------------- |
-| JSON / API Payloads         | [Validating JSON API Payloads](./Guide-Validating-JSON-API-Payloads.md)                         |
-| Reusable Modules            | [Reusable Schema Modules](./Guide-Reusable-Schema-Modules.md)                                   |
-| Nested Lists & Maps         | [Deep Data](./Guide-Nested-Lists-and-Maps.md)                                                   |
-| Flutter Forms               | [Using with Flutter Forms](./Guide-Flutter-Forms.md)                                            |
-| Custom Transformer          | [Writing a Custom Transformer](./Guide-Custom-Transformer.md)                                   |
-| i18n Messages               | [Internationalizing Messages](./Guide-I18n-Messages.md)                                         |
-| Performance / Benchmarks    | [Benchmarking & Profiling](./Guide-Benchmarking.md) · [Performance Tips](./Performance-Tips.md) |
-| Extending Expectation Codes | [Extending Codes](./Guide-Extending-Expectation-Codes.md)                                       |
+| Scenario                    | Guide                                                                   |
+| --------------------------- | ----------------------------------------------------------------------- |
+| JSON / API Payloads         | [Validating JSON API Payloads](./Guide-Validating-JSON-API-Payloads.md) |
+| Reusable Modules            | [Reusable Schema Modules](./Guide-Reusable-Schema-Modules.md)           |
+| Nested Lists & Maps         | [Deep Data](./Guide-Nested-Lists-and-Maps.md)                           |
+| Flutter Forms               | [Using with Flutter Forms](./Guide-Flutter-Forms.md)                    |
+| Custom Transformer          | [Writing a Custom Transformer](./Guide-Custom-Transformer.md)           |
+| i18n Messages               | [Internationalizing Messages](./Guide-I18n-Messages.md)                 |
+| Performance                 | [Performance Tips](./Performance-Tips.md)                               |
+| Extending Expectation Codes | [Extending Codes](./Guide-Extending-Expectation-Codes.md)               |
 
 
 Full list: see the [Guides Index](./Guides.md).

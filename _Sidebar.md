@@ -3,7 +3,6 @@
 ## Get Going
 
 - [Getting Started](./Getting-Started.md)
-- [Installation](./Installation.md)
 - [Quick Start](./Quick-Start.md)
 - [Philosophy & Design](./Philosophy-and-Design.md)
 - [Understanding Eskema](./Understanding-Eskema.md)
@@ -51,3 +50,4 @@
 - [Internationalizing Messages (i18n)](./Guide-I18n-Messages.md)
 - [Handling Partial Updates (PATCH)](./Guide-Partial-Updates-PATCH.md)
 - [Using with Flutter Forms](./Guide-Flutter-Forms.md)
+ - [Benchmarking Validators](./Guide-Benchmarking.md)
