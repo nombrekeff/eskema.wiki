@@ -70,10 +70,10 @@ Failures include field / index path segments: `.user.age`, `[2]`, `[2].email` en
 ## Combining With Transformers
 
 ```dart
-final product = v().map().schema({
-	'sku': v().string().trim().toUpperCase().lengthMin(3).build(),
-	'qty': v().string().trim().toInt().gte(1).build(),
-	'tags': v().list().each($isNonEmptyString).optional().build(),
+final product = $map().schema({
+	'sku': $string().trim().toUpperCase().lengthMin(3).build(),
+	'qty': $string().trim().toInt().gte(1).build(),
+	'tags': $list<String>().each($isNonEmptyString).optional().build(),
 }).build();
 ```
 

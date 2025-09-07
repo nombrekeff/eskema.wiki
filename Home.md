@@ -33,10 +33,13 @@ No magic reflection, no codegen dependency—just composable functions & lightwe
 ```dart
 import 'package:eskema/eskema.dart';
 
-final userSchema = b().map().schema({
-	'id': b().string().not.empty().build(),
-	'email': b().string().email().build(),
-	'age': b().int_().gte(18).optional().build(),
+// Prefer the shortcut helpers ($map, $string, $int, ...) for brevity.
+// You can still use b().string() etc. — both produce identical validators.
+final userSchema = $map().schema({
+	'id': $string().not.empty().build(),
+	'email': $string().email().build(),
+	'age': $int().gte(18).optional().build(),
+	// Kept one root form for contrast:
 	'nickname': b().string().lengthMax(30).optional().build(),
 }).build();
 
@@ -66,6 +69,8 @@ final userValidator = eskema({
 ```
 
 Async validators: wrap an `async` function in `Validator((v) async { ... })` and call `validateAsync(...)` (see Async Validation guide).
+
+Shortcut note: `$string()` is equivalent to `b().string()`, `$int()` to `b().int_()`, `$map()` to `b().map()`, etc. Prefer the `$` form in docs & production code unless you specifically need a fresh root via `b()` for fluent chaining decisions at runtime.
 
 ## Start Here
 

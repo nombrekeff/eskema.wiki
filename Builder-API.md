@@ -1,6 +1,6 @@
 # Builder API Deep Dive
 
-Detailed mechanics of the root builder (`b()` / `builder()` or the reusable singleton `$b`) for advanced customization. This page uses the actual class / method names present in `builder/core.dart`, `builder/mixins.dart`, and `builder/type_builders.dart`.
+Detailed mechanics of the root builder (`b()` / `builder()` or the reusable singleton `$b`) for advanced customization. For everyday code prefer the shortcut helpers: `$string()`, `$int()`, `$map()`, etc.—they call into the same root.
 
 ## Object Model (Conceptual)
 
@@ -26,18 +26,22 @@ Detailed mechanics of the root builder (`b()` / `builder()` or the reusable sing
 ## Typical Flow
 
 ```dart
-final ageValidator = b().string()      // expect original type String
-	.trim()                              // normalize
-	.toIntStrict()                       // coercion -> IntBuilder
-	.gte(18)                             // numeric constraint
+// Using shortcut helpers
+final ageValidator = $string()      // expect original type String
+	.trim()                           // normalize
+	.toIntStrict()                    // coercion -> IntBuilder
+	.gte(18)                          // numeric constraint
 	.build();
 
-final emailValidator = b().string()
+final emailValidator = $string()
 	.trim()
 	.toLowerCase()
 	.email()
-	.error('Invalid email')              // override message
+	.error('Invalid email')           // override message
 	.build();
+
+// Explicit root form (equivalent)
+final ageValidatorAlt = b().string().toIntStrict().gte(18).build();
 ```
 
 ## Custom Transformer (Pivot)
@@ -54,7 +58,7 @@ IValidator stripBracketsPivot(IValidator child) => Validator((value) {
     return child.validate(stripped);
 });
 
-final idLike = b().string().wrap((c) => stripBracketsPivot(c)).lengthMin(1).build();
+final idLike = $string().wrap((c) => stripBracketsPivot(c)).lengthMin(1).build();
 ```
 
 Simpler (string‑only) transformation can use `wrap`:
@@ -70,7 +74,7 @@ extension Strip on StringBuilder {
     }));
 }
 
-final tagValidator = b().string().stripHashPrefix().lengthMin(1).build();
+final tagValidator = $string().stripHashPrefix().lengthMin(1).build();
 ```
 
 ## Custom Constraint
@@ -97,8 +101,8 @@ extension CapitalizedExt on StringBuilder {
 Two main approaches:
 
 ```dart
-b().string().email().error('Bad email').build();            // builder stage
-b().string().email().build() > 'Bad email';                 // after build via operator
+$string().email().error('Bad email').build();            // builder stage
+$string().email().build() > 'Bad email';                 // after build via operator
 ```
 
 The `error()` helper preserves expectation codes and swaps the final message.
@@ -106,11 +110,11 @@ The `error()` helper preserves expectation codes and swaps the final message.
 ## Reuse & DRY Modules
 
 ```dart
-Validator emailField() => b().string().trim().toLowerCase().email().build();
+Validator emailField() => $string().trim().toLowerCase().email().build();
 
-final userSchema = b().map().schema({
+final userSchema = $map().schema({
 	'email': emailField(),
-	'age': b().string().toIntStrict().gte(18).build(),
+	'age': $string().toIntStrict().gte(18).build(),
 }).build();
 ```
 
@@ -125,7 +129,7 @@ final userSchema = b().map().schema({
 Use `pluckValue(key)` to pivot to a child value and continue with a generic builder (allowing type coercion):
 
 ```dart
-final userIdValidator = b().map().pluckValue('id').toIntStrict().gt(0).build();
+final userIdValidator = $map().pluckValue('id').toIntStrict().gt(0).build();
 ```
 
 `pluck(key)` keeps the builder focused on the map shape (not pivoting the value) for further structural operations.

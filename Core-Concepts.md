@@ -37,7 +37,7 @@ Pre-validation normalization / coercion (e.g. trim, toIntStrict, toDateTime). In
 
 ## Structure Validators
 
-`eskema({...})` builds a map validator; `eskemaStrict({...})` forbids extra keys. Lists: `listEach(validator)`; builder equivalents `b().map().schema({...}).build()` / `b().list().each(...).build()`.
+`eskema({...})` builds a map validator; `eskemaStrict({...})` forbids extra keys. Lists: `listEach(validator)`; builder equivalents `$map().schema({...}).build()` / `$list().each(...).build()`. (All `$type()` helpers are sugar over `b().type()`.)
 
 ## Error Flow
 

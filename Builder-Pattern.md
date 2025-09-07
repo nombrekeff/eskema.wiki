@@ -3,13 +3,20 @@
 The fluent builder (root helper: `b()` / `builder()` or the reusable singleton `$b`) lets you declare a left‑to‑right sequence: choose a type, apply transformers, then add constraints. It itself is an IValidator, so can be used as any other Validator.
 
 ```dart
-final userValidator = b()
+// Full form using root builder explicitly
+final userValidatorA = b()
 	.map()
 	.schema({
 		'id': b().string().trim().toIntStrict().gt(0).build(),
 		'email': b().string().trim().toLowerCase().email().build(),
 	})
 	.build();
+
+// Preferred concise form with shortcut helpers
+final userValidatorB = $map().schema({
+	'id': $string().trim().toIntStrict().gt(0).build(),
+	'email': $string().trim().toLowerCase().email().build(),
+}).build();
 ```
 
 ## Stages
@@ -35,9 +42,11 @@ You can drop a built validator anywhere a normal validator is expected (e.g., in
 Use `error()` inside the chain or the terminator operator `>` on the built validator:
 
 ```dart
- b().string().email().error('Invalid email').build();
+ $string().email().error('Invalid email').build();
 // or
- b().string().email().build() > 'Invalid email';
+ $string().email().build() > 'Invalid email';
 ```
+
+Shortcut helpers: `$string()`, `$int()`, `$double()`, `$number()`, `$bool()`, `$map()`, `$list()`, `$set()`, `$iterable()` simply forward to a shared root builder (`$b`). They’re stateless and safe to reuse. Prefer them unless showing the underlying mechanics (`b().string()`) in advanced docs.
 
 See also: [Builder API Deep Dive](./Builder-API.md), [Transformers](./Transformers.md), [Custom Validators](./Custom-Validators.md).
