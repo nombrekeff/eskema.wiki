@@ -6,15 +6,29 @@ Compose validators directly with functions & combinators—ideal for small reusa
 
 ```dart
 final userValidator = eskema({
-	'id': all([isString(), toIntStrict(), isGt(0)]),
-	'email': all([isString(), trimString(), toLowerCaseString(), $isEmail]),
-	'age': all([isString(), toIntStrict(), isGte(13)]).optional(),
+	'id': all([
+		isString(),
+		toIntStrict(),
+		isGt(0),
+	]),
+	'email': all([
+		isString(),
+		trimString(), // (string transformer; keeps original value, see transformers doc)
+		toLowerCaseString(),
+		$isEmail,
+	]),
+	'age': all([
+		isString(),
+		toIntStrict(),
+		isGte(13),
+	]).optional(),
 });
 ```
 
 ## Patterns
 
-- Pipeline: `all([toString(), stringMatchesPattern(RegExp(...)), isLowerCase()])`.
+- Pipeline: `all([toString(), stringMatchesPattern(RegExp('^[a-z0-9_-]+
+')), isLowerCase()])`.
 - OR variants: `any([$isEmail, stringMatchesPattern(RegExp(r'^.+@localhost$'))])`.
 - Negation: `not($isStringEmpty)`.
 - Length & range: chain length validator after type check.

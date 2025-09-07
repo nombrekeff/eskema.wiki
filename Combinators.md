@@ -75,7 +75,7 @@ try { strictEmail.validate('bad'); } catch (e) { /* handle */ }
 
 ## when
 
-Conditional field validator inside `eskema({...})` maps; `condition` runs on parent map.
+Conditional field validator inside `eskema({...})` maps; `condition` runs on parent map (works with builder schemas created via `b().map().schema({...}).build()`).
 
 ```dart
 final user = eskema({

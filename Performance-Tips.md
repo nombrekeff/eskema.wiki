@@ -26,4 +26,8 @@ Place most likely failing predicate early to exit sooner in `all` chains.
 
 Return `const Result.valid()` on success; reuse compiled `RegExp`.
 
+## Async Validators
+
+Keep the hot path synchronous. Only introduce async validators for true IO/latency (e.g. database uniqueness, network lookups). Mixed chains force use of `validateAsync()`—group async steps near the end to allow earlier cheap failures to short‑circuit without awaiting.
+
 See also: [Cached Validators](./Cached-Validators.md), [Guide-Benchmarking](./Guide-Benchmarking.md).

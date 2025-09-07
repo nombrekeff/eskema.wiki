@@ -1,10 +1,10 @@
 # Builder API Deep Dive
 
-Detailed mechanics of `v()` (the root builder) for advanced customization. This page uses the actual class / method names present in `builder/core.dart`, `builder/mixins.dart`, and `builder/type_builders.dart`.
+Detailed mechanics of the root builder (`b()` / `builder()` or the reusable singleton `$b`) for advanced customization. This page uses the actual class / method names present in `builder/core.dart`, `builder/mixins.dart`, and `builder/type_builders.dart`.
 
 ## Object Model (Conceptual)
 
-- `RootBuilder v()` creates typed builders: `string()`, `int_()`, `number()`, `bool()`, `map()`, `list()`, `dateTime()`, etc.
+- `RootBuilder b()` / `$b` creates typed builders: `string()`, `int_()`, `number()`, `bool()`, `map()`, `list()`, `dateTime()`, etc.
 - Each typed builder is a subclass of `BaseBuilder<ConcreteBuilder, T>` (e.g. `StringBuilder`, `IntBuilder`).
 - A hidden `Chain` object accumulates validators & (at most one) coercion transformer.
 - `.build()` returns a normal `IValidator` that first runs prefix / coercion transforms then the accumulated validators (short‑circuiting where possible).
@@ -26,13 +26,13 @@ Detailed mechanics of `v()` (the root builder) for advanced customization. This 
 ## Typical Flow
 
 ```dart
-final ageValidator = v().string()      // expect original type String
+final ageValidator = b().string()      // expect original type String
 	.trim()                              // normalize
 	.toIntStrict()                       // coercion -> IntBuilder
 	.gte(18)                             // numeric constraint
 	.build();
 
-final emailValidator = v().string()
+final emailValidator = b().string()
 	.trim()
 	.toLowerCase()
 	.email()
@@ -54,7 +54,7 @@ IValidator stripBracketsPivot(IValidator child) => Validator((value) {
     return child.validate(stripped);
 });
 
-final idLike = v().string().wrap((c) => stripBracketsPivot(c)).lengthMin(1).build();
+final idLike = b().string().wrap((c) => stripBracketsPivot(c)).lengthMin(1).build();
 ```
 
 Simpler (string‑only) transformation can use `wrap`:
@@ -70,7 +70,7 @@ extension Strip on StringBuilder {
     }));
 }
 
-final tagValidator = v().string().stripHashPrefix().lengthMin(1).build();
+final tagValidator = b().string().stripHashPrefix().lengthMin(1).build();
 ```
 
 ## Custom Constraint
@@ -97,8 +97,8 @@ extension CapitalizedExt on StringBuilder {
 Two main approaches:
 
 ```dart
-v().string().email().error('Bad email').build();            // builder stage
-v().string().email().build() > 'Bad email';                 // after build via operator
+b().string().email().error('Bad email').build();            // builder stage
+b().string().email().build() > 'Bad email';                 // after build via operator
 ```
 
 The `error()` helper preserves expectation codes and swaps the final message.
@@ -106,11 +106,11 @@ The `error()` helper preserves expectation codes and swaps the final message.
 ## Reuse & DRY Modules
 
 ```dart
-Validator emailField() => v().string().trim().toLowerCase().email().build();
+Validator emailField() => b().string().trim().toLowerCase().email().build();
 
-final userSchema = v().map().schema({
+final userSchema = b().map().schema({
 	'email': emailField(),
-	'age': v().string().toIntStrict().gte(18).build(),
+	'age': b().string().toIntStrict().gte(18).build(),
 }).build();
 ```
 
@@ -125,7 +125,7 @@ final userSchema = v().map().schema({
 Use `pluckValue(key)` to pivot to a child value and continue with a generic builder (allowing type coercion):
 
 ```dart
-final userIdValidator = v().map().pluckValue('id').toIntStrict().gt(0).build();
+final userIdValidator = b().map().pluckValue('id').toIntStrict().gt(0).build();
 ```
 
 `pluck(key)` keeps the builder focused on the map shape (not pivoting the value) for further structural operations.

@@ -1,20 +1,20 @@
 # Builder Pattern
 
-The builder (`v()`) lets you declare a sequence: start with a type focus, apply transformers, then add constraints. It produces a normal validator at `.build()`.
+The fluent builder (root helper: `b()` / `builder()` or the reusable singleton `$b`) lets you declare a left‑to‑right sequence: choose a type, apply transformers, then add constraints. It itself is an IValidator, so can be used as any other Validator.
 
 ```dart
-final userValidator = v()
+final userValidator = b()
 	.map()
 	.schema({
-		'id': v().string().trim().toIntStrict().gt(0).build(),
-		'email': v().string().trim().toLowerCase().email().build(),
+		'id': b().string().trim().toIntStrict().gt(0).build(),
+		'email': b().string().trim().toLowerCase().email().build(),
 	})
 	.build();
 ```
 
 ## Stages
 
-1. Root: `v()` no type yet.
+1. Root: `b()` (or `$b`) no type yet.
 2. Focus: `.string() / .int_() / .map() / .list()`.
 3. Transform: e.g. `.trim().toIntSafe().collapseWhitespace()`.
 4. Constrain: e.g. `.lengthMax(120).oneOf([...])` (after choosing correct builder type).
@@ -35,9 +35,9 @@ You can drop a built validator anywhere a normal validator is expected (e.g., in
 Use `error()` inside the chain or the terminator operator `>` on the built validator:
 
 ```dart
-v().string().email().error('Invalid email').build();
+ b().string().email().error('Invalid email').build();
 // or
-v().string().email().build() > 'Invalid email';
+ b().string().email().build() > 'Invalid email';
 ```
 
 See also: [Builder API Deep Dive](./Builder-API.md), [Transformers](./Transformers.md), [Custom Validators](./Custom-Validators.md).

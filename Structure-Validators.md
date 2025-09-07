@@ -61,7 +61,7 @@ Failures include field / index path segments: `.user.age`, `[2]`, `[2].email` en
 
 | Validator | Builder | Notes |
 |-----------|---------|-------|
-| `eskema({...})` | `v().map().schema({...}).build()` | Standard map schema |
+| `eskema({...})` | `b().map().schema({...}).build()` | Standard map schema |
 | `eskemaStrict({...})` | `v().map().strict({...}).build()` | Unknown key rejection |
 | `listEach(v)` | `v().list().each(v)` (if list builder exists) or manual map context | For simple element validation prefer direct validator |
 | `eskemaList([...])` | (No direct alias) | Combine manual validation if needed |

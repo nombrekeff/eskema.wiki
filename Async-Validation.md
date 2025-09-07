@@ -1,37 +1,74 @@
 # Async Validation
 
-Eskema validators are synchronous & pure: given an input they return a `Result` immediately with no side effects. There is currently no built‑in async validator interface.
+Eskema supports mixing synchronous and asynchronous validators in the same chain. Any validator/combinator may return either a `Result` or a `Future<Result>`. You call:
 
-## Why Sync Only (For Now)
+* `validate(value)` for purely synchronous chains (throws `AsyncValidatorException` if any async validator is present).
+* `validateAsync(value)` for both sync or mixed async chains (always returns `Future<Result>`).
 
-- Keeps every validator trivially composable.
-- Enables aggressive inlining & performance (see [Performance Tips](./Performance-Tips.md)).
-- Error data stays simple (no partial / pending states).
+This keeps the fast path (all‑sync) zero‑`await` while enabling async lookups, network calls, or delays when needed.
 
-## Validating Async Sources
+## Creating Async Validators
 
-Handle asynchrony at the boundary, then pass concrete data to Eskema:
-
-```dart
-final payload = await httpClient.getJson(...);
-final r = mySchema.validate(payload);
-```
-
-For streams or paginated loads, validate each event/chunk after arrival.
-
-## Wrapping Async Steps
-
-If you need transform+validate where transform is async (e.g. DB lookup):
+Wrap logic in a `Validator` whose function is `async`:
 
 ```dart
-Future<Result<T>> loadAndValidate<T>(Future<dynamic> future, Validator validator) async {
-	final data = await future; // or try/catch here
-	return validator.validate(data) as Result<T>;
-}
+IValidator asyncPass() => Validator((value) async {
+	await Future.delayed(const Duration(milliseconds: 5));
+	return Result.valid(value);
+});
+
+IValidator asyncFail(String msg) => Validator((value) async {
+	await Future.delayed(const Duration(milliseconds: 5));
+	return Result.invalid(value, expectations:[Expectation(message: msg, value: value)]);
+});
 ```
 
-## Planned Direction
+## Using With Combinators
 
-Potential future extension: optional `AsyncValidator` with a minimal adapter that awaits internal steps then returns a standard `Result`. Until then, keep async concerns outside and feed resolved values into pure validators.
+All core combinators (`all`, `any`, `none`, `not`, `when`) propagate async values. Examples (excerpt from tests):
 
-Related: [Conditional Validation](./Conditional-Validation.md), [Core Concepts](./Core-Concepts.md).
+```dart
+final v = all([
+	isString(),
+	asyncPass(),
+	validator((v) => v == 'ok', (v) => Expectation(message: '== ok', value: v)),
+]);
+
+final r = await v.validateAsync('ok');
+print(r.isValid); // true
+```
+
+Short‑circuiting semantics are preserved: `all` stops on first failure; `any` stops on first success; `when` can use an async condition function.
+
+## Synchronous Guardrails
+
+Calling `validate()` on a chain that contains an async validator throws `AsyncValidatorException`. This helps catch accidental use of `validate()` on asynchronous pipelines early.
+
+Purely synchronous chains are safe via either `validate()` or `validateAsync()`.
+
+## Pattern: Boundary Async + Pure Subschemas
+
+Prefer to keep most validators synchronous; only introduce async where needed (e.g., uniqueness checks, remote existence, rate limits). Compose those few async validators inside otherwise sync chains.
+
+## Example: Conditional Async Field
+
+```dart
+final schema = eskema({
+	'country': isOneOf(['USA','Canada']),
+	'postal': when(
+		asyncPass(), // async condition
+		then: stringIsOfLength(5) > const Expectation(message: 'len5'),
+		otherwise: stringIsOfLength(6) > const Expectation(message: 'len6'),
+	),
+});
+
+final r = await schema.validateAsync({'country':'USA','postal':'12345'});
+```
+
+## Tips
+
+* Use async only for IO / time‑dependent checks; keep CPU predicates sync.
+* In tests prefer short delays (<10ms) for determinism.
+* Surface deterministic messages/codes just like sync validators.
+
+Related: [Conditional Validation](./Conditional-Validation.md), [Performance Tips](./Performance-Tips.md), [Core Concepts](./Core-Concepts.md).

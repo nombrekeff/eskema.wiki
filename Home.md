@@ -33,11 +33,11 @@ No magic reflection, no codegen dependency—just composable functions & lightwe
 ```dart
 import 'package:eskema/eskema.dart';
 
-final userEskema = v().map().schema({
-    'id': v().string().not.empty().build(),
-    'email': v().string().email().build(),
-    'age': v().int_().gte(18).optional().build(),
-    'nickname': v().string().lengthMax(30).optional().build(),
+final userSchema = b().map().schema({
+	'id': b().string().not.empty().build(),
+	'email': b().string().email().build(),
+	'age': b().int_().gte(18).optional().build(),
+	'nickname': b().string().lengthMax(30).optional().build(),
 }).build();
 
 final input = {
@@ -46,7 +46,7 @@ final input = {
 	'age': 42,
 };
 
-final result = userSchema.validate(input);
+final result = userSchema.validate(input); // or validateAsync for mixed async chains
 if (result.isValid) {
 	print('OK');
 } else {
@@ -64,6 +64,8 @@ final userValidator = eskema({
 	'nickname': optional(isString() & maxLength(30)),
 });
 ```
+
+Async validators: wrap an `async` function in `Validator((v) async { ... })` and call `validateAsync(...)` (see Async Validation guide).
 
 ## Start Here
 
