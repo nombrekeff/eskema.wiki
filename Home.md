@@ -96,27 +96,27 @@ Shortcut note: `$string()` is equivalent to `b().string()`, `$int()` to `b().int
 
 | Scenario                    | Guide                                                                   |
 | --------------------------- | ----------------------------------------------------------------------- |
-| JSON / API Payloads         | [Validating JSON API Payloads](./Guide-Validating-JSON-API-Payloads.md) |
-| Reusable Modules            | [Reusable Schema Modules](./Guide-Reusable-Schema-Modules.md)           |
-| Nested Lists & Maps         | [Deep Data](./Guide-Nested-Lists-and-Maps.md)                           |
-| Flutter Forms               | [Using with Flutter Forms](./Guide-Flutter-Forms.md)                    |
-| Custom Transformer          | [Writing a Custom Transformer](./Guide-Custom-Transformer.md)           |
-| i18n Messages               | [Internationalizing Messages](./Guide-I18n-Messages.md)                 |
-| Performance                 | [Performance Tips](./Performance-Tips.md)                               |
-| Extending Expectation Codes | [Extending Codes](./Guide-Extending-Expectation-Codes.md)               |
+| JSON / API Payloads         | [Validating JSON API Payloads](./Guide-Validating-JSON-API-Payloads) |
+| Reusable Modules            | [Reusable Schema Modules](./Guide-Reusable-Schema-Modules)           |
+| Nested Lists & Maps         | [Deep Data](./Guide-Nested-Lists-and-Maps)                           |
+| Flutter Forms               | [Using with Flutter Forms](./Guide-Flutter-Forms)                    |
+| Custom Transformer          | [Writing a Custom Transformer](./Guide-Custom-Transformer)           |
+| i18n Messages               | [Internationalizing Messages](./Guide-I18n-Messages)                 |
+| Performance                 | [Performance Tips](./Performance-Tips)                               |
+| Extending Expectation Codes | [Extending Codes](./Guide-Extending-Expectation-Codes)               |
 
 
-Full list: see the [Guides Index](./Guides.md).
+Full list: see the [Guides Index](./Guides).
 
 ## Advanced Topics
 
 | Feature               | Docs                                                       |
 | --------------------- | ---------------------------------------------------------- |
-| Async Validation      | [Async](./Async-Validation.md)                             |
-| Conditional Schemas   | [Conditional Validation](./Conditional-Validation.md)      |
-| Defensive Programming | [Assertions & Guards](./Defensive-Programming.md)          |
-| Error Formatting      | [Customization Hooks](./Error-Formatting-Customization.md) |
-| Caching               | [Cached Validators](./Cached-Validators.md)                |
+| Async Validation      | [Async](./Async-Validation)                             |
+| Conditional Schemas   | [Conditional Validation](./Conditional-Validation)      |
+| Defensive Programming | [Assertions & Guards](./Defensive-Programming)          |
+| Error Formatting      | [Customization Hooks](./Error-Formatting-Customization) |
+| Caching               | [Cached Validators](./Cached-Validators)                |
 
 ## External API Reference
 
