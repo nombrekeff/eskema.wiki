@@ -54,6 +54,6 @@ final order = eskema({
 
 ## Where Next
 
-- [Comparison Validators](./Comparison-Validators.md)
-- [Transformers](./Transformers.md)
-- [Validators Overview](./Validators.md)
+- [Comparison Validators](./Comparison-Validators)
+- [Transformers](./Transformers)
+- [Validators Overview](./Validators)

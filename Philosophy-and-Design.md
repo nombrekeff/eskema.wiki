@@ -30,4 +30,4 @@ Encouraged via custom validators & transformers; minimal internal friend APIs.
 
 Add new helpers as thin sugar over stable primitives; avoid breaking core combinators.
 
-See also: [Core Concepts](./Core-Concepts.md), [Understanding Eskema](./Understanding-Eskema.md).
+See also: [Core Concepts](./Core-Concepts), [Understanding Eskema](./Understanding-Eskema).

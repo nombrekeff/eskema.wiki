@@ -91,6 +91,6 @@ For very large schemas you might want early streaming of failures. You can proce
 
 ## Where Next
 
-- [Error Messages & Expectations](./Error-Messages-and-Expectations.md)
-- [Validators Overview](./Validators.md)
-- [Transformers](./Transformers.md)
+- [Error Messages & Expectations](./Error-Messages-and-Expectations)
+- [Validators Overview](./Validators)
+- [Transformers](./Transformers)

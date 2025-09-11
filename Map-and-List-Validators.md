@@ -1,6 +1,6 @@
 # Map & List Validators
 
-Helpers focused on collection membership, length, and map key/value presence. Complements structural schemas in [Structure Validators](./Structure-Validators.md).
+Helpers focused on collection membership, length, and map key/value presence. Complements structural schemas in [Structure Validators](./Structure-Validators).
 
 ---
 
@@ -26,7 +26,7 @@ final metaHasVersion = containsKey('version') & getField('version', $isInt);
 
 ## Map Reshaping (Transform Style)
 
-See [Transformers](./Transformers.md) for `pickKeys`, `pluckKey`, `flattenMapKeys`, `pluckValue` (builder only convenience).
+See [Transformers](./Transformers) for `pickKeys`, `pluckKey`, `flattenMapKeys`, `pluckValue` (builder only convenience).
 
 ## List Length
 
@@ -56,7 +56,7 @@ final hasAdmin = listContains('admin');
 
 ## Mixed Position Lists
 
-`eskemaList([...])` enforces positional types (see [Structure Validators](./Structure-Validators.md)).
+`eskemaList([...])` enforces positional types (see [Structure Validators](./Structure-Validators)).
 
 ## Builder Notes
 
@@ -78,6 +78,6 @@ final config = v().map().schema({
 
 ## Where Next
 
-- [Structure Validators](./Structure-Validators.md)
-- [Validators Overview](./Validators.md)
-- [Transformers](./Transformers.md)
+- [Structure Validators](./Structure-Validators)
+- [Validators Overview](./Validators)
+- [Transformers](./Transformers)

@@ -112,7 +112,7 @@ final orderSchema = v().string().trim().toInt().gte(1);
 
 If coercion fails (e.g. `toInt` on a non-numeric string) an expectation is added with a type or format code.
 
-Common transformers: `trim()`, `collapseWhitespace()`, `toInt()`, `toDouble()`, `toBool()`, `toDateTime()`, `toJson()` (decode JSON string), `pluckValue()` (builder), `pickKeys()` (builder) and more (see [Transformers](./Transformers.md)).
+Common transformers: `trim()`, `collapseWhitespace()`, `toInt()`, `toDouble()`, `toBool()`, `toDateTime()`, `toJson()` (decode JSON string), `pluckValue()` (builder), `pickKeys()` (builder) and more (see [Transformers](./Transformers)).
 
 ## 7. Combinators (Logic Composition)
 
@@ -137,7 +137,7 @@ print(result.description); // human friendly single-line description
 print(result.detailed());  // human friendly multi-line summary
 ```
 
-Each `Expectation` has `message`, `code`, optional `data`, and a `path` (e.g. `.items[2].price`). Customize formatting via [Error Formatting Customization](./Error-Formatting-Customization.md).
+Each `Expectation` has `message`, `code`, optional `data`, and a `path` (e.g. `.items[2].price`). Customize formatting via [Error Formatting Customization](./Error-Formatting-Customization).
 
 ## 9. Async Validation
 
@@ -178,11 +178,11 @@ final v = v().string().nonEmpty().error('name required').build();
 
 | Area                   | Where to Go                                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| All built-ins          | [Built-in Validators](./Built-in-Validators.md)                                                                                 |
-| Transformers deep dive | [Transformers](./Transformers.md)                                                                                               |
-| Conditional logic      | [Conditional Validation](./Conditional-Validation.md)                                                                           |
-| Performance & caching  | [Performance Tips](./Performance-Tips.md)                                                                                       |
-| Formatting & i18n      | [Error Messages & Expectations](./Error-Messages-and-Expectations.md) & [Internationalizing Messages](./Guide-I18n-Messages.md) |
-| Extensions             | [Custom Validators](./Custom-Validators.md) & [Writing a Custom Transformer](./Guide-Custom-Transformer.md)                     |
+| All built-ins          | [Built-in Validators](./Built-in-Validators)                                                                                 |
+| Transformers deep dive | [Transformers](./Transformers)                                                                                               |
+| Conditional logic      | [Conditional Validation](./Conditional-Validation)                                                                           |
+| Performance & caching  | [Performance Tips](./Performance-Tips)                                                                                       |
+| Formatting & i18n      | [Error Messages & Expectations](./Error-Messages-and-Expectations) & [Internationalizing Messages](./Guide-I18n-Messages) |
+| Extensions             | [Custom Validators](./Custom-Validators) & [Writing a Custom Transformer](./Guide-Custom-Transformer)                     |
 
-Happy validating! Continue with the [Quick Start](./Quick-Start.md) for a narrated end‑to‑end walkthrough.
+Happy validating! Continue with the [Quick Start](./Quick-Start) for a narrated end‑to‑end walkthrough.

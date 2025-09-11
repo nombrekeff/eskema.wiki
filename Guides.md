@@ -4,37 +4,37 @@ Entry points for focused scenarios & patterns.
 
 ## General
 
-- [Getting Started](./Getting-Started.md)
-- [Core Concepts](./Core-Concepts.md)
-- [Philosophy & Design](./Philosophy-and-Design.md)
+- [Getting Started](./Getting-Started)
+- [Core Concepts](./Core-Concepts)
+- [Philosophy & Design](./Philosophy-and-Design)
 
 ## Data Shapes
 
-- [Guide: Nested Lists & Maps](./Guide-Nested-Lists-and-Maps.md)
-- [Guide: Reusable Schema Modules](./Guide-Reusable-Module.md) (WIP) / (see existing: Guide-Reusable-Schema-Modules.md)
+- [Guide: Nested Lists & Maps](./Guide-Nested-Lists-and-Maps)
+- [Guide: Reusable Schema Modules](./Guide-Reusable-Module) (WIP) / (see existing: Guide-Reusable-Schema-Modules)
 
 ## Application Integrations
 
-- [Guide: Validating JSON/API Payloads](./Guide-Validating-JSON-API-Payloads.md)
-- [Guide: Flutter Forms](./Guide-Flutter-Forms.md)
+- [Guide: Validating JSON/API Payloads](./Guide-Validating-JSON-API-Payloads)
+- [Guide: Flutter Forms](./Guide-Flutter-Forms)
 
 ## Internationalization
 
-- [Guide: i18n Messages](./Guide-I18n-Messages.md)
+- [Guide: i18n Messages](./Guide-I18n-Messages)
 
 ## Customization & Extensibility
 
-- [Custom Validators](./Custom-Validators.md)
-- [Guide: Extending Expectation Codes](./Guide-Extending-Expectation-Codes.md)
-- [Error Formatting Customization](./Error-Formatting-Customization.md)
+- [Custom Validators](./Custom-Validators)
+- [Guide: Extending Expectation Codes](./Guide-Extending-Expectation-Codes)
+- [Error Formatting Customization](./Error-Formatting-Customization)
 
 ## Advanced Topics
 
-- [Performance Tips](./Performance-Tips.md)
-- [Cached Validators](./Cached-Validators.md)
-- [Defensive Programming](./Defensive-Programming.md)
-- [Functional Style](./Functional-Style.md)
-- [Combinators](./Combinators.md)
+- [Performance Tips](./Performance-Tips)
+- [Cached Validators](./Cached-Validators)
+- [Defensive Programming](./Defensive-Programming)
+- [Functional Style](./Functional-Style)
+- [Combinators](./Combinators)
 
 ## Pending / Ideas
 
@@ -42,4 +42,4 @@ Entry points for focused scenarios & patterns.
 - Async helper wrappers
 - Conditional sugar (`whenField`, etc.)
 
-Return to [Home](./Home.md).
+Return to [Home](./Home).

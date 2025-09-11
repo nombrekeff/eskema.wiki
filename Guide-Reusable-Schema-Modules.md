@@ -30,4 +30,4 @@ final newsletterValidator = v().map().schema({
 Validator stringEnum(Set<String> allowed) => v().string().trim().build() & any(allowed.map(isEq).toList());
 ```
 
-See also: [Builder Pattern](./Builder-Pattern.md), [Custom Validators](./Custom-Validators.md), [Performance Tips](./Performance-Tips.md).
+See also: [Builder Pattern](./Builder-Pattern), [Custom Validators](./Custom-Validators), [Performance Tips](./Performance-Tips).

@@ -1,6 +1,6 @@
 # Installation
 
-Get Eskema into your project and pick an import style. Then jump to [Getting Started](./Getting-Started.md).
+Get Eskema into your project and pick an import style. Then jump to [Getting Started](./Getting-Started).
 
 ---
 
@@ -45,6 +45,6 @@ Check CHANGELOG; minor releases preserve semantic guarantees; validate custom co
 
 ## Next Steps
 
-- [Core Concepts](./Core-Concepts.md)
-- [Validators Overview](./Validators.md)
-- [Transformers](./Transformers.md)
+- [Core Concepts](./Core-Concepts)
+- [Validators Overview](./Validators)
+- [Transformers](./Transformers)

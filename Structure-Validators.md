@@ -1,6 +1,6 @@
 # Structure Validators
 
-Validate nested Maps and Lists with path-aware expectations. Integrates presence modifiers (see [Presence Validators](./Presence-Validators.md)).
+Validate nested Maps and Lists with path-aware expectations. Integrates presence modifiers (see [Presence Validators](./Presence-Validators)).
 
 ---
 
@@ -81,10 +81,10 @@ final product = $map().schema({
 
 - Prefer `eskemaStrict` for public API input (safeguard against unexpected keys).
 - Keep business logic validators (e.g. cross-field) separated; you can layer a second pass if needed.
-- Use transformers to pivot nested map fragments before applying constraints (see [Transformers](./Transformers.md)).
+- Use transformers to pivot nested map fragments before applying constraints (see [Transformers](./Transformers)).
 
 ## Where Next
 
-- [Map & List Validators](./Map-and-List-Validators.md)
-- [Presence Validators](./Presence-Validators.md)
-- [Transformers](./Transformers.md)
+- [Map & List Validators](./Map-and-List-Validators)
+- [Presence Validators](./Presence-Validators)
+- [Transformers](./Transformers)

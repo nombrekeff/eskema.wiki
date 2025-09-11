@@ -42,6 +42,6 @@ final subscription = eskema({
 
 ## Where Next
 
-- [Transformers](./Transformers.md)
-- [Comparison Validators](./Comparison-Validators.md)
-- [Validators Overview](./Validators.md)
+- [Transformers](./Transformers)
+- [Comparison Validators](./Comparison-Validators)
+- [Validators Overview](./Validators)

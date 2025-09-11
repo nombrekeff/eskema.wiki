@@ -37,4 +37,4 @@ final IValidator $isSlug = stringMatchesPattern(_slugPattern);
 
 Prefer top-level `final` over `const` when the validator holds runtime data (functions) but remains immutable.
 
-See also: [Performance Tips](./Performance-Tips.md), [Combinators](./Combinators.md), [Builder Pattern](./Builder-Pattern.md).
+See also: [Performance Tips](./Performance-Tips), [Combinators](./Combinators), [Builder Pattern](./Builder-Pattern).

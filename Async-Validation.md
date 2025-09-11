@@ -71,4 +71,4 @@ final r = await schema.validateAsync({'country':'USA','postal':'12345'});
 * In tests prefer short delays (<10ms) for determinism.
 * Surface deterministic messages/codes just like sync validators.
 
-Related: [Conditional Validation](./Conditional-Validation.md), [Performance Tips](./Performance-Tips.md), [Core Concepts](./Core-Concepts.md).
+Related: [Conditional Validation](./Conditional-Validation), [Performance Tips](./Performance-Tips), [Core Concepts](./Core-Concepts).

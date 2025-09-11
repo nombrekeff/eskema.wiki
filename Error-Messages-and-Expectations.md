@@ -9,7 +9,7 @@ Eskema collects rich failure details as a list of `Expectation` objects. Each ex
 | Field     | Type    | Purpose                                                                      |
 | --------- | ------- | ---------------------------------------------------------------------------- |
 | `message` | String  | Human text (default or overridden).                                          |
-| `code`    | String? | Machine key (see [Extending Codes](./Guide-Extending-Expectation-Codes.md)). |
+| `code`    | String? | Machine key (see [Extending Codes](./Guide-Extending-Expectation-Codes)). |
 | `path`    | String? | Dot / bracket path (e.g. `.user.age`, `[2].email`).                          |
 | `data`    | Map?    | Structured context (limits, pattern, etc.).                                  |
 | `value`   | dynamic | Offending value (or sub-value for nested).                                   |
@@ -55,7 +55,7 @@ final name = ($isString & not(isStringEmpty())) > Expectation(message: 'name req
 print(name.validate('').detailed());
 ```
 
-For transformers many factories accept `message:` to override the expectation when coercion fails (see [Transformers](./Transformers.md)).
+For transformers many factories accept `message:` to override the expectation when coercion fails (see [Transformers](./Transformers)).
 
 ## Builder Overrides
 
@@ -109,7 +109,7 @@ Document new codes in a team appendix or extend `ExpectationCodes` if broadly re
 
 ## Formatting
 
-See [Error Formatting Customization](./Error-Formatting-Customization.md) for how to build multi-line human logs.
+See [Error Formatting Customization](./Error-Formatting-Customization) for how to build multi-line human logs.
 
 ## Tips
 
@@ -119,6 +119,6 @@ See [Error Formatting Customization](./Error-Formatting-Customization.md) for ho
 
 ## Where Next
 
-- [Error Formatting Customization](./Error-Formatting-Customization.md)
-- [Validators Overview](./Validators.md)
-- [Transformers](./Transformers.md)
+- [Error Formatting Customization](./Error-Formatting-Customization)
+- [Validators Overview](./Validators)
+- [Transformers](./Transformers)

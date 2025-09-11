@@ -64,4 +64,4 @@ final postFn = eskema({
 
 Failures include path info like `author.name` or `meta.readTime` to localize issues—use `.detailed()` for formatted output.
 
-See also: [Guide: Nested Lists & Maps](./Guide-Nested-Lists-and-Maps.md), [Structure Validators](./Structure-Validators.md), [Map & List Validators](./Map-and-List-Validators.md), [Transformers](./Transformers.md).
+See also: [Guide: Nested Lists & Maps](./Guide-Nested-Lists-and-Maps), [Structure Validators](./Structure-Validators), [Map & List Validators](./Map-and-List-Validators), [Transformers](./Transformers).

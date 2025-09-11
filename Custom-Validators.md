@@ -18,7 +18,7 @@ IValidator isCapitalized() => validator(
 
 ## With Expectation Code
 
-Extend codes for i18n & classification (see [Extending Codes](./Guide-Extending-Expectation-Codes.md)):
+Extend codes for i18n & classification (see [Extending Codes](./Guide-Extending-Expectation-Codes)):
 
 ```dart
 final capitalizedCode = 'value.capitalized';
@@ -68,4 +68,4 @@ final skuValidator = (isString() & stringMatchesPattern(RegExp(r'^[A-Z0-9_-]{6,1
 - Reuse `RegExp` instances; compile once at top-level.
 - Return `const Result.valid()` when success (avoid new objects).
 
-See also: [Transformers](./Transformers.md), [Builder Pattern](./Builder-Pattern.md), [Error Messages & Expectations](./Error-Messages-and-Expectations.md), [Performance Tips](./Performance-Tips.md).
+See also: [Transformers](./Transformers), [Builder Pattern](./Builder-Pattern), [Error Messages & Expectations](./Error-Messages-and-Expectations), [Performance Tips](./Performance-Tips).

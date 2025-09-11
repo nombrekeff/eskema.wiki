@@ -94,6 +94,6 @@ final form = eskema({
 
 ## Where Next
 
-- [Number Validators](./Number-Validators.md)
-- [Transformers](./Transformers.md)
-- [Validators Overview](./Validators.md)
+- [Number Validators](./Number-Validators)
+- [Transformers](./Transformers)
+- [Validators Overview](./Validators)

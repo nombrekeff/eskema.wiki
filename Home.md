@@ -76,21 +76,21 @@ Shortcut note: `$string()` is equivalent to `b().string()`, `$int()` to `b().int
 
 | Topic                                             | Purpose                                      |
 | ------------------------------------------------- | -------------------------------------------- |
-| [Getting Started](./Getting-Started.md)           | Minimal install + first validation           |
-| [Installation](./Installation.md)                 | Dependency & import patterns                 |
-| [Core Concepts](./Core-Concepts.md)               | Mental model: Result, Expectation, Validator |
-| [Philosophy & Design](./Philosophy-and-Design.md) | Goals & trade‑offs                           |
+| [Getting Started](./Getting-Started)           | Minimal install + first validation           |
+| [Installation](./Installation)                 | Dependency & import patterns                 |
+| [Core Concepts](./Core-Concepts)               | Mental model: Result, Expectation, Validator |
+| [Philosophy & Design](./Philosophy-and-Design) | Goals & trade‑offs                           |
 
 ## Core Building Blocks
 
 | Area                    | Docs                                                                                                                                                                                                                                                                                                        |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Validators Overview     | [Validators](./Validators.md)                                                                                                                                                                                                                                                                               |
-| Built‑ins               | [Type](./Type-Validators.md) · [String](./String-Validators.md) · [Number](./Number-Validators.md) · [Date](./Date-Validators.md) · [Comparison](./Comparison-Validators.md) · [Presence](./Presence-Validators.md) · [Structure](./Structure-Validators.md) · [Maps & Lists](./Map-and-List-Validators.md) |
-| Combinators             | [any / all / none / not / withExpectation](./Combinators.md)                                                                                                                                                                                                                                                |
-| Transformers            | [Overview](./Transformers.md)                                                                                                                                                                                                                                                                               |
-| Messages & Expectations | [Customization](./Error-Messages-and-Expectations.md)                                                                                                                                                                                                                                                       |
-| Paradigms               | [Functional](./Functional-Style.md) · [Builder](./Builder-Pattern.md) · [API Deep Dive](./Builder-API.md)                                                                                                                                                                                                   |
+| Validators Overview     | [Validators](./Validators)                                                                                                                                                                                                                                                                               |
+| Built‑ins               | [Type](./Type-Validators) · [String](./String-Validators) · [Number](./Number-Validators) · [Date](./Date-Validators) · [Comparison](./Comparison-Validators) · [Presence](./Presence-Validators) · [Structure](./Structure-Validators) · [Maps & Lists](./Map-and-List-Validators) |
+| Combinators             | [any / all / none / not / withExpectation](./Combinators)                                                                                                                                                                                                                                                |
+| Transformers            | [Overview](./Transformers)                                                                                                                                                                                                                                                                               |
+| Messages & Expectations | [Customization](./Error-Messages-and-Expectations)                                                                                                                                                                                                                                                       |
+| Paradigms               | [Functional](./Functional-Style) · [Builder](./Builder-Pattern) · [API Deep Dive](./Builder-API)                                                                                                                                                                                                   |
 
 ## Guides & Recipes
 

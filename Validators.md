@@ -1,6 +1,6 @@
 # Validators Overview
 
-Validators are the primitive building blocks in Eskema. Each validator inspects a value and returns a `Result` (see [Core Concepts](./Core-Concepts.md)) describing success or a collection of failing expectations.
+Validators are the primitive building blocks in Eskema. Each validator inspects a value and returns a `Result` (see [Core Concepts](./Core-Concepts)) describing success or a collection of failing expectations.
 
 ---
 
@@ -10,12 +10,12 @@ Every validator:
 
 - Accepts a dynamic value (or specific type after coercion).
 - Produces a `Result` (sync) or `Future<Result>` (async).
-- May carry flags: `nullable` / `optional` (see [Presence Validators](./Presence-Validators.md)).
-- Composes with other validators using logical operators / [Combinators](./Combinators.md).
+- May carry flags: `nullable` / `optional` (see [Presence Validators](./Presence-Validators)).
+- Composes with other validators using logical operators / [Combinators](./Combinators).
 
 ## Creating Validators
 
-Most are factory helpers like `isString()`, `gte(0)`, `email()`, or cached constants like `$isString` (see [Built-in Validators](./Built-in-Validators.md) and [Cached Validators](./Cached-Validators.md)).
+Most are factory helpers like `isString()`, `gte(0)`, `email()`, or cached constants like `$isString` (see [Built-in Validators](./Built-in-Validators) and [Cached Validators](./Cached-Validators)).
 
 ```dart
 import 'package:eskema/eskema.dart';
@@ -33,7 +33,7 @@ void basic() {
 
 ## Shape / Structure
 
-Use `eskema` to validate map fields (see [Structure Validators](./Structure-Validators.md)).
+Use `eskema` to validate map fields (see [Structure Validators](./Structure-Validators)).
 
 ```dart
 void structure() {
@@ -54,7 +54,7 @@ void structure() {
 
 ## Lists
 
-`listEach(v)` validates each element; `listIsOfLength(n)` checks length (see [Map & List Validators](./Map-and-List-Validators.md)).
+`listEach(v)` validates each element; `listIsOfLength(n)` checks length (see [Map & List Validators](./Map-and-List-Validators)).
 
 ```dart
 void listExample() {
@@ -94,7 +94,7 @@ Under the hood these combinators are optimized to minimize allocations and only 
 
 ## Messages & Expectation Codes
 
-Each failure attaches an `Expectation` containing (see also [Error Messages & Expectations](./Error-Messages-and-Expectations.md) and [Extending Expectation Codes](./Guide-Extending-Expectation-Codes.md)):
+Each failure attaches an `Expectation` containing (see also [Error Messages & Expectations](./Error-Messages-and-Expectations) and [Extending Expectation Codes](./Guide-Extending-Expectation-Codes)):
 
 | Field | Meaning |
 |-------|---------|
@@ -103,7 +103,7 @@ Each failure attaches an `Expectation` containing (see also [Error Messages & Ex
 | `data` | Structured context (e.g. `{'min': 5}`) |
 | `path` | Where it failed (`.user.age`) |
 
-Override a message (advanced formatting: [Error Formatting Customization](./Error-Formatting-Customization.md)):
+Override a message (advanced formatting: [Error Formatting Customization](./Error-Formatting-Customization)):
 
 ```dart
 final name = (isString() & not($isStringEmpty)) > Expectation(message: 'name required');
@@ -112,7 +112,7 @@ print(name.validate('').detailed());
 
 ## Transformers + Validators
 
-Mix normalizers before checks (see [Transformers](./Transformers.md)):
+Mix normalizers before checks (see [Transformers](./Transformers)):
 
 ```dart
 final quantity = (isString() & trim() & toInt() & gte(1));
@@ -141,7 +141,7 @@ Future<void> asyncExample() async {
 
 ## Builder Equivalents
 
-Most concepts have a fluent analog (see [Builder Pattern](./Builder-Pattern.md) & [Builder API](./Builder-API.md)):
+Most concepts have a fluent analog (see [Builder Pattern](./Builder-Pattern) & [Builder API](./Builder-API)):
 
 ```dart
 final productEskema = v().map().schema({
@@ -163,10 +163,10 @@ print(result.isValid); // true
 
 Dive deeper:
 
-- [Built-in Validators](./Built-in-Validators.md)
-- [Transformers](./Transformers.md)
-- [Error Messages & Expectations](./Error-Messages-and-Expectations.md)
-- [Combinators](./Combinators.md)
-- [Custom Validators](./Custom-Validators.md)
+- [Built-in Validators](./Built-in-Validators)
+- [Transformers](./Transformers)
+- [Error Messages & Expectations](./Error-Messages-and-Expectations)
+- [Combinators](./Combinators)
+- [Custom Validators](./Custom-Validators)
 
 Proceed when you’re ready.

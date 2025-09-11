@@ -113,4 +113,4 @@ Mark branch optional at the list/map field level rather than each nested field (
 
 Use `result.detailed()` to display full path chain; integrate with logging to highlight first failing node.
 
-See also: [Structure Validators](./Structure-Validators.md), [Map & List Validators](./Map-and-List-Validators.md), [Combinators](./Combinators.md), [Performance Tips](./Performance-Tips.md).
+See also: [Structure Validators](./Structure-Validators), [Map & List Validators](./Map-and-List-Validators), [Combinators](./Combinators), [Performance Tips](./Performance-Tips).

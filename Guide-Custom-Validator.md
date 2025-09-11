@@ -1,6 +1,6 @@
 # Writing a Custom Validator
 
-Companion to [Custom Validators](./Custom-Validators.md) focusing on step-by-step creation, testing, and integration.
+Companion to [Custom Validators](./Custom-Validators) focusing on step-by-step creation, testing, and integration.
 
 ## 1. Define Expectation (Optional)
 ```dart
@@ -39,11 +39,11 @@ void main() {
 ```
 
 ## 6. Localize
-Map code `capitalized` to translated message via your formatting layer (see [Error Formatting Customization](./Error-Formatting-Customization.md)).
+Map code `capitalized` to translated message via your formatting layer (see [Error Formatting Customization](./Error-Formatting-Customization)).
 
 ## 7. Performance Tips
 - Avoid allocations on success; return `const Result.valid()`.
 - Precompile heavy `RegExp` objects.
 - Offload expensive I/O; keep validators pure (wrap async outside).
 
-See also: [Guide-Custom-Transformer](./Guide-Custom-Transformer.md), [Builder API Deep Dive](./Builder-API.md).
+See also: [Guide-Custom-Transformer](./Guide-Custom-Transformer), [Builder API Deep Dive](./Builder-API).

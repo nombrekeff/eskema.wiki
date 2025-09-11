@@ -34,10 +34,10 @@ Use `result.value` (ids parsed, email lowercased) for persistence / business log
 
 ## 5. Partial Updates
 
-Use a separate PATCH schema (see [Handling Partial Updates](./Guide-Partial-Updates-PATCH.md)).
+Use a separate PATCH schema (see [Handling Partial Updates](./Guide-Partial-Updates-PATCH)).
 
 ## 6. Error Formatting
 
 Map `expectations` to structured API error JSON: `[{path, code, message}]`.
 
-See also: [Transformers](./Transformers.md), [Nested Lists & Maps](./Guide-Nested-Lists-and-Maps.md), [Performance Tips](./Performance-Tips.md).
+See also: [Transformers](./Transformers), [Nested Lists & Maps](./Guide-Nested-Lists-and-Maps), [Performance Tips](./Performance-Tips).

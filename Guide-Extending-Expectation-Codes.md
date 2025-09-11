@@ -35,4 +35,4 @@ Use dotted segments: `domain.entity.error` for grouping; keep stable even if wor
 
 Assert codes rather than messages for stability.
 
-See also: [Error Messages & Expectations](./Error-Messages-and-Expectations.md), [Guide: i18n Messages](./Guide-I18n-Messages.md).
+See also: [Error Messages & Expectations](./Error-Messages-and-Expectations), [Guide: i18n Messages](./Guide-I18n-Messages).

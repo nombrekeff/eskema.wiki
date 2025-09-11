@@ -25,7 +25,7 @@ Structured error element:
 
 ## Composition & Combinators
 
-Use `all`, `any`, `none`, `not`, `withExpectation`, `when` (see [Combinators](./Combinators.md)). Operator sugar: `& | >`.
+Use `all`, `any`, `none`, `not`, `withExpectation`, `when` (see [Combinators](./Combinators)). Operator sugar: `& | >`.
 
 ## Transformers
 
@@ -45,10 +45,10 @@ Validators short‑circuit: first failing branch stops further checks in its seq
 
 ## Caching
 
-Zero‑arg validators exposed as `$isString`, `$isEmail`, etc. (see [Cached Validators](./Cached-Validators.md)).
+Zero‑arg validators exposed as `$isString`, `$isEmail`, etc. (see [Cached Validators](./Cached-Validators)).
 
 ## Extension
 
 Add custom validators with `validator(fn, expectation: ...)`, custom transformers via builder `.wrap` or `CustomPivot`.
 
-See also: [Understanding Eskema](./Understanding-Eskema.md), [Builder Pattern](./Builder-Pattern.md), [Functional Style](./Functional-Style.md).
+See also: [Understanding Eskema](./Understanding-Eskema), [Builder Pattern](./Builder-Pattern), [Functional Style](./Functional-Style).

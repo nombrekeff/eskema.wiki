@@ -59,4 +59,4 @@ if (!r.isValid) {
 final passwordValidator = v().string().lengthMin(8).error('Password too short').build();
 ```
 
-See also: [Examples Index](./Examples.md), [Builder Pattern](./Builder-Pattern.md), [Functional Style](./Functional-Style.md), [Error Messages & Expectations](./Error-Messages-and-Expectations.md).
+See also: [Examples Index](./Examples), [Builder Pattern](./Builder-Pattern), [Functional Style](./Functional-Style), [Error Messages & Expectations](./Error-Messages-and-Expectations).

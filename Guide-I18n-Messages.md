@@ -25,4 +25,4 @@ String localize(Expectation e, Map<String,String> bundle) {
 
 - Keep codes stable (don't bake language words into codes if they may change).
 
-See also: [Extending Codes](./Guide-Extending-Expectation-Codes.md), [Error Formatting Customization](./Error-Formatting-Customization.md).
+See also: [Extending Codes](./Guide-Extending-Expectation-Codes), [Error Formatting Customization](./Error-Formatting-Customization).

@@ -43,4 +43,4 @@ Cons:
 
 Built validators (from either style) are plain `IValidator` objects; chain them with `&`, `|`, `>` or embed within schemas interchangeably.
 
-See also: [Functional Style](./Functional-Style.md), [Builder Pattern](./Builder-Pattern.md), [Performance Tips](./Performance-Tips.md).
+See also: [Functional Style](./Functional-Style), [Builder Pattern](./Builder-Pattern), [Performance Tips](./Performance-Tips).

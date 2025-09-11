@@ -134,4 +134,4 @@ final userIdValidator = $map().pluckValue('id').toIntStrict().gt(0).build();
 
 `pluck(key)` keeps the builder focused on the map shape (not pivoting the value) for further structural operations.
 
-See also: [Builder Pattern](./Builder-Pattern.md), [Custom Validators](./Custom-Validators.md), [Performance Tips](./Performance-Tips.md), [Transformers](./Transformers.md).
+See also: [Builder Pattern](./Builder-Pattern), [Custom Validators](./Custom-Validators), [Performance Tips](./Performance-Tips), [Transformers](./Transformers).

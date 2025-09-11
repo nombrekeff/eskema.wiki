@@ -30,4 +30,4 @@ Custom validators (`validator(fn, expectation: ...)`) & pivots (`CustomPivot`) i
 
 Core stays sync; wrap async data fetch / uniqueness checks externally and merge results.
 
-See also: [Core Concepts](./Core-Concepts.md), [Builder API Deep Dive](./Builder-API.md), [Combinators](./Combinators.md).
+See also: [Core Concepts](./Core-Concepts), [Builder API Deep Dive](./Builder-API), [Combinators](./Combinators).

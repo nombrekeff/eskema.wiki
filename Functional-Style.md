@@ -43,4 +43,4 @@ Pros: concise, easy to factor. Cons: long `all([...])` arrays can get noisy for 
 - Generic combinator libraries.
 - Simple transformation + 1–2 constraints.
 
-See also: [Builder Pattern](./Builder-Pattern.md), [Combinators](./Combinators.md).
+See also: [Builder Pattern](./Builder-Pattern), [Combinators](./Combinators).

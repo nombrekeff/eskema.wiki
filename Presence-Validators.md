@@ -1,6 +1,6 @@
 # Presence Validators
 
-Control how missing keys and null values are treated (maps) and how null input is interpreted (standalone values). Complements shape validators in [Structure Validators](./Structure-Validators.md).
+Control how missing keys and null values are treated (maps) and how null input is interpreted (standalone values). Complements shape validators in [Structure Validators](./Structure-Validators).
 
 ---
 
@@ -72,6 +72,6 @@ Convenience constant: `$isNonEmptyString`.
 
 ## Where Next
 
-- [Structure Validators](./Structure-Validators.md)
-- [Map & List Validators](./Map-and-List-Validators.md)
-- [Validators Overview](./Validators.md)
+- [Structure Validators](./Structure-Validators)
+- [Map & List Validators](./Map-and-List-Validators)
+- [Validators Overview](./Validators)

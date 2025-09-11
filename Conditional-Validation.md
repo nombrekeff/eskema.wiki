@@ -55,4 +55,4 @@ Potential ergonomics (not yet implemented):
 - `when(bool Function(data), Validator)`
 - `whenField(String key, bool Function(fieldValue), Validator)`
 
-See also: [Async Validation](./Async-Validation.md), [Core Concepts](./Core-Concepts.md), [Custom Validators](./Custom-Validators.md).
+See also: [Async Validation](./Async-Validation), [Core Concepts](./Core-Concepts), [Custom Validators](./Custom-Validators).

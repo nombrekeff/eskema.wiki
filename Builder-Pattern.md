@@ -49,4 +49,4 @@ Use `error()` inside the chain or the terminator operator `>` on the built valid
 
 Shortcut helpers: `$string()`, `$int()`, `$double()`, `$number()`, `$bool()`, `$map()`, `$list()`, `$set()`, `$iterable()` simply forward to a shared root builder (`$b`). They’re stateless and safe to reuse. Prefer them unless showing the underlying mechanics (`b().string()`) in advanced docs.
 
-See also: [Builder API Deep Dive](./Builder-API.md), [Transformers](./Transformers.md), [Custom Validators](./Custom-Validators.md).
+See also: [Builder API Deep Dive](./Builder-API), [Transformers](./Transformers), [Custom Validators](./Custom-Validators).

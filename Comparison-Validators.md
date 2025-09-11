@@ -54,6 +54,6 @@ final product = eskema({
 
 ## Where Next
 
-- [Number Validators](./Number-Validators.md)
-- [Presence Validators](./Presence-Validators.md)
-- [Validators Overview](./Validators.md)
+- [Number Validators](./Number-Validators)
+- [Presence Validators](./Presence-Validators)
+- [Validators Overview](./Validators)

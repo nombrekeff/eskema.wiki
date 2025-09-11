@@ -45,4 +45,4 @@ Wrap async uniqueness or server-side checks outside Eskema; combine statuses bef
 
 Group expectations by path; show first per field. Provide fallback generic error for unexpected codes.
 
-See also: [Builder Pattern](./Builder-Pattern.md), [Error Formatting Customization](./Error-Formatting-Customization.md).
+See also: [Builder Pattern](./Builder-Pattern), [Error Formatting Customization](./Error-Formatting-Customization).

@@ -4,13 +4,13 @@ Curated entry points; mirror project `example/` folder and wiki scenario guides.
 
 ## Quick Links
 
-- [Simple Form](./Example-Simple-Form.md)
-- [Nested Structures](./Example-Nested-Structures.md)
-- [Validating JSON/API Payloads](./Guide-Validating-JSON-API-Payloads.md)
-- [Reusable Schema Modules](./Guide-Reusable-Schema-Modules.md)
-- [Nested Lists & Maps](./Guide-Nested-Lists-and-Maps.md)
-- [Flutter Forms](./Guide-Flutter-Forms.md)
-- [i18n Messages](./Guide-I18n-Messages.md)
+- [Simple Form](./Example-Simple-Form)
+- [Nested Structures](./Example-Nested-Structures)
+- [Validating JSON/API Payloads](./Guide-Validating-JSON-API-Payloads)
+- [Reusable Schema Modules](./Guide-Reusable-Schema-Modules)
+- [Nested Lists & Maps](./Guide-Nested-Lists-and-Maps)
+- [Flutter Forms](./Guide-Flutter-Forms)
+- [i18n Messages](./Guide-I18n-Messages)
 
 ## Patterns Cheat Sheet
 
@@ -36,4 +36,4 @@ final articleValidator = v().map().schema({
 
 ## Next
 
-Browse category references: [Validators Overview](./Validators.md), [Transformers](./Transformers.md), or deep dive [Builder API](./Builder-API.md).
+Browse category references: [Validators Overview](./Validators), [Transformers](./Transformers), or deep dive [Builder API](./Builder-API).

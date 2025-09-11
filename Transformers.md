@@ -189,7 +189,7 @@ print(product.validate({'sku':' abc ','qty':'5','active':'yes'}).isValid); // tr
 
 ## Where Next
 
-- [Validators Overview](./Validators.md)
-- [Builder Pattern](./Builder-Pattern.md)
-- [Error Messages & Expectations](./Error-Messages-and-Expectations.md)
-- [Custom Validators](./Custom-Validators.md)
+- [Validators Overview](./Validators)
+- [Builder Pattern](./Builder-Pattern)
+- [Error Messages & Expectations](./Error-Messages-and-Expectations)
+- [Custom Validators](./Custom-Validators)

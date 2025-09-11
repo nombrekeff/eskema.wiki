@@ -22,7 +22,7 @@ Skip redundant checks once shape is enforced (e.g. don't re-check `isString` dow
 
 ## Clear Messages / Codes
 
-Use expectation codes (see [Extending Codes](./Guide-Extending-Expectation-Codes.md)) to classify errors for logging / translation.
+Use expectation codes (see [Extending Codes](./Guide-Extending-Expectation-Codes)) to classify errors for logging / translation.
 
 ## Sanitization vs Rejection
 
@@ -32,4 +32,4 @@ Transform trivial fixable input (trim whitespace) but reject ambiguous data (mal
 
 Log summarized failures (codes + path) not full sensitive values.
 
-See also: [Performance Tips](./Performance-Tips.md), [Custom Validators](./Custom-Validators.md).
+See also: [Performance Tips](./Performance-Tips), [Custom Validators](./Custom-Validators).

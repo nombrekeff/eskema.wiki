@@ -104,4 +104,4 @@ final patchFn = eskema({
 });
 ```
 
-See also: [Presence Validators](./Presence-Validators.md), [Conditional Validation](./Conditional-Validation.md), [Custom Validators](./Custom-Validators.md).
+See also: [Presence Validators](./Presence-Validators), [Conditional Validation](./Conditional-Validation), [Custom Validators](./Custom-Validators).

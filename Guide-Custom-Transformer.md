@@ -50,4 +50,4 @@ Use pivot when subsequent methods must see the new type (e.g. `DateTimeBuilder` 
 - Keep error info structured: prefer expectation codes over raw strings for i18n.
 - One coercion per chain; multiple pivots compose but can drop post validators if replaced.
 
-See also: [Builder API Deep Dive](./Builder-API.md), [Custom Validators](./Custom-Validators.md), [Performance Tips](./Performance-Tips.md).
+See also: [Builder API Deep Dive](./Builder-API), [Custom Validators](./Custom-Validators), [Performance Tips](./Performance-Tips).

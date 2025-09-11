@@ -67,6 +67,6 @@ final payload = eskema({
 
 ## Where Next
 
-- [String Validators](./String-Validators.md)
-- [Number Validators](./Number-Validators.md)
-- [Validators Overview](./Validators.md)
+- [String Validators](./String-Validators)
+- [Number Validators](./Number-Validators)
+- [Validators Overview](./Validators)

@@ -1,6 +1,6 @@
 # Built-in Validators
 
-Catalog of the core predicate validators shipped with Eskema. For composition patterns see [Validators Overview](./Validators.md) and for pre-validation coercions see [Transformers](./Transformers.md).
+Catalog of the core predicate validators shipped with Eskema. For composition patterns see [Validators Overview](./Validators) and for pre-validation coercions see [Transformers](./Transformers).
 
 For a complete list check the [Docs](https://nombrekeff.github.io/eskema/)
 
@@ -20,9 +20,9 @@ For a complete list check the [Docs](https://nombrekeff.github.io/eskema/)
 | String Case / Format | `isLowerCase()`, `isUpperCase()`, `isEmail()`, `isUrl()`, `isStrictUrl()`, `isUuidV4()` | URL strict requires scheme. |
 | Parsing Predicates | `isIntString()`, `isDoubleString()`, `isNumString()`, `isBoolString()`, `isDate()` | Pure format checks (no coercion). |
 | Date / Time | `isDateBefore()`, `isDateAfter()`, `isDateBetween()`, `isDateSameDay()`, `isDateInPast()`, `isDateInFuture()` | Operate on `DateTime` values. Combine with `toDateTime` to parse strings. |
-| Presence | `optional(v)`, `nullable(v)` | See [Presence Validators](./Presence-Validators.md). |
+| Presence | `optional(v)`, `nullable(v)` | See [Presence Validators](./Presence-Validators). |
 | Structure | `eskema({...})`, `eskemaStrict({...})`, `eskemaList([...])` | Nested path-aware errors. |
-| Collections | `listEach(v)`, `listIsOfLength(n)`, `listContains(x)`, `listEmpty()` | See [Map & List Validators](./Map-and-List-Validators.md). |
+| Collections | `listEach(v)`, `listIsOfLength(n)`, `listContains(x)`, `listEmpty()` | See [Map & List Validators](./Map-and-List-Validators). |
 | Map Keys/Values | `containsKey(k)`, `containsKeys([...])`, `containsValues([...])` | All assert map first. |
 | Combinators | `all([...])`, `any([...])`, `none([...])`, `not(v)`, `withExpectation(v,msg)` | Operators: `&`, `|`, `>`. |
 | Utility Wrappers | `validator(fn, errFn)` | Build bespoke predicate quickly. |
@@ -90,8 +90,8 @@ print(user.validate({'id':'','email':'bad'}).detailed());  // shows id + email f
 
 ## Where Next
 
-- [Presence Validators](./Presence-Validators.md)
-- [Map & List Validators](./Map-and-List-Validators.md)
-- [Transformers](./Transformers.md)
-- [Builder Pattern](./Builder-Pattern.md)
-- [Error Messages & Expectations](./Error-Messages-and-Expectations.md)
+- [Presence Validators](./Presence-Validators)
+- [Map & List Validators](./Map-and-List-Validators)
+- [Transformers](./Transformers)
+- [Builder Pattern](./Builder-Pattern)
+- [Error Messages & Expectations](./Error-Messages-and-Expectations)
