@@ -69,4 +69,5 @@ final payload = eskema({
 
 - [String Validators](./String-Validators)
 - [Number Validators](./Number-Validators)
+- [JSON Validators](./JSON-Validators)
 - [Validators Overview](./Validators)

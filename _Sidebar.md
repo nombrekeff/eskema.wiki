@@ -19,6 +19,7 @@
 ### [Validators Overview](./Validators)
 - [Built-in Validators](./Built-in-Validators)
 - [Type Validators](./Type-Validators)
+- [JSON Validators](./JSON-Validators)
 - [String Validators](./String-Validators)
 - [Number Validators](./Number-Validators)
 - [Date Validators](./Date-Validators)
@@ -40,6 +41,7 @@
 - [Performance Tips](./Performance-Tips)
 - [Defensive Programming](./Defensive-Programming)
 - [Error Formatting Customization](./Error-Formatting-Customization)
+- [Contextual Validators](./Contextual-Validators)
 
 ## [Guides](./Guides)
 - [Writing a Custom Transformer](./Guide-Custom-Transformer)

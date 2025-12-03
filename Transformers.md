@@ -133,6 +133,17 @@ final qty = getField('qty', toInt(gte(1)));
 print(qty.isValid({'qty':'5'})); // true
 ```
 
+## Utility Transformers
+
+| Function | Purpose |
+|----------|---------|
+| `defaultTo(value, child)` | If input is `null`, use `value`. Then pass to `child`. |
+
+```dart
+final status = defaultTo('draft', isString());
+print(status.validate(null).value); // 'draft'
+```
+
 ## Custom Pivot
 
 Use the low-level `transform(fn, child)` (from `transformers/core.dart`) for bespoke coercions, returning a new value. Return `null` to signal failure.

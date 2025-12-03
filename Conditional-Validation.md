@@ -1,6 +1,6 @@
 # Conditional Validation
 
-Run certain validators only when a predicate passes. Eskema does not ship special helpers yet; compose with plain Dart.
+Run certain validators only when a predicate passes. Eskema provides built-in [Contextual Validators](./Contextual-Validators) like `resolve` and `when` for this purpose, but you can also compose with plain Dart.
 
 ## Pattern 1: Pre‑Filter Before Validate
 
@@ -21,6 +21,7 @@ Result validateUser(Map<String, dynamic> map) {
 
 ## Pattern 2: Wrap a Conditional Validator
 
+Create a validator that runs another validator only if a condition passes.
 ```dart
 Validator conditional(Validator v, bool Function(dynamic) test) => validator(
 	(value) => test(value) ? v.validate(value) : const Result.valid(),
@@ -28,7 +29,7 @@ Validator conditional(Validator v, bool Function(dynamic) test) => validator(
 );
 ```
 
-Use:
+Use it like this:
 
 ```dart
 final mustHaveTaxIdIfBusiness = conditional(
@@ -46,13 +47,16 @@ Validator dispatching(Map<String, Validator> byType) => validator((value) {
 	final v = byType[type];
 	return v?.validate(value) ?? Result.invalid(expectation: ExpectationCodes.custom('unknown_type'));
 });
+
+final schema = dispatching({
+	'business': isString() & stringLength(min: 5),
+	'person': isString() & stringLength(min: 5),
+});
+
+final result = schema.validate({'type': 'business', 'taxId': '123456789'});
+print(result);
 ```
 
-## Future Helper Ideas
 
-Potential ergonomics (not yet implemented):
-
-- `when(bool Function(data), Validator)`
-- `whenField(String key, bool Function(fieldValue), Validator)`
 
 See also: [Async Validation](./Async-Validation), [Core Concepts](./Core-Concepts), [Custom Validators](./Custom-Validators).
