@@ -8,8 +8,12 @@ Generic equality / membership / containment helpers plus length and collection c
 
 | Validator | Purpose |
 |-----------|---------|
-| `isEq(value)` | Shallow equality (`==`). |
-| `isDeepEq(collection)` | Deep collection equality (lists/maps/sets). |
+| `isEq(value)` | Shallow equality (`==`). | `=` |
+| `isDeepEq(collection)` | Deep collection equality (lists/maps/sets). | `==` |
+
+> [!TIP]
+> **Compact Syntax**: In `esk` strings, comparison operators like `>`, `<`, `=`, `>=`, `<=`, `<>`, `~`, and `in` can omit parentheses for single values.
+> Example: `>18` is equivalent to `>(18)`.
 
 ## Membership & Containment
 

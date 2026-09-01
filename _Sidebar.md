@@ -42,7 +42,9 @@
 - [Defensive Programming](./Defensive-Programming)
 - [Error Formatting Customization](./Error-Formatting-Customization)
 - [Contextual Validators](./Contextual-Validators)
-
+- [Encoding and Serialization](./Encoding-and-Serialization)
+  - [Eskema Language Specification (`esk`)](./Eskema-Language-Specification)
+  - [JSON Encoding and Decoding](./JSON-Encoding-and-Decoding)
 ## [Guides](./Guides)
 - [Writing a Custom Transformer](./Guide-Custom-Transformer)
 - [Writing a Custom Validator](./Guide-Custom-Validator)

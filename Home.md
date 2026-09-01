@@ -74,8 +74,8 @@ Shortcut note: `$string()` is equivalent to `b().string()`, `$int()` to `b().int
 
 ## Start Here
 
-| Topic                                             | Purpose                                      |
-| ------------------------------------------------- | -------------------------------------------- |
+| Topic                                          | Purpose                                      |
+| ---------------------------------------------- | -------------------------------------------- |
 | [Getting Started](./Getting-Started)           | Minimal install + first validation           |
 | [Installation](./Installation)                 | Dependency & import patterns                 |
 | [Core Concepts](./Core-Concepts)               | Mental model: Result, Expectation, Validator |
@@ -83,19 +83,19 @@ Shortcut note: `$string()` is equivalent to `b().string()`, `$int()` to `b().int
 
 ## Core Building Blocks
 
-| Area                    | Docs                                                                                                                                                                                                                                                                                                        |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Validators Overview     | [Validators](./Validators)                                                                                                                                                                                                                                                                               |
+| Area                    | Docs                                                                                                                                                                                                                                                                                |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Validators Overview     | [Validators](./Validators)                                                                                                                                                                                                                                                          |
 | Built‑ins               | [Type](./Type-Validators) · [String](./String-Validators) · [Number](./Number-Validators) · [Date](./Date-Validators) · [Comparison](./Comparison-Validators) · [Presence](./Presence-Validators) · [Structure](./Structure-Validators) · [Maps & Lists](./Map-and-List-Validators) |
-| Combinators             | [any / all / none / not / withExpectation](./Combinators)                                                                                                                                                                                                                                                |
-| Transformers            | [Overview](./Transformers)                                                                                                                                                                                                                                                                               |
-| Messages & Expectations | [Customization](./Error-Messages-and-Expectations)                                                                                                                                                                                                                                                       |
-| Paradigms               | [Functional](./Functional-Style) · [Builder](./Builder-Pattern) · [API Deep Dive](./Builder-API)                                                                                                                                                                                                   |
+| Combinators             | [any / all / none / not / withExpectation](./Combinators)                                                                                                                                                                                                                           |
+| Transformers            | [Overview](./Transformers)                                                                                                                                                                                                                                                          |
+| Messages & Expectations | [Customization](./Error-Messages-and-Expectations)                                                                                                                                                                                                                                  |
+| Paradigms               | [Functional](./Functional-Style) · [Builder](./Builder-Pattern) · [API Deep Dive](./Builder-API)                                                                                                                                                                                    |
 
 ## Guides & Recipes
 
-| Scenario                    | Guide                                                                   |
-| --------------------------- | ----------------------------------------------------------------------- |
+| Scenario                    | Guide                                                                |
+| --------------------------- | -------------------------------------------------------------------- |
 | JSON / API Payloads         | [Validating JSON API Payloads](./Guide-Validating-JSON-API-Payloads) |
 | Reusable Modules            | [Reusable Schema Modules](./Guide-Reusable-Schema-Modules)           |
 | Nested Lists & Maps         | [Deep Data](./Guide-Nested-Lists-and-Maps)                           |
@@ -112,11 +112,13 @@ Full list: see the [Guides Index](./Guides).
 
 | Feature               | Docs                                                       |
 | --------------------- | ---------------------------------------------------------- |
-| Async Validation      | [Async](./Async-Validation)                             |
-| Conditional Schemas   | [Conditional Validation](./Conditional-Validation)      |
-| Defensive Programming | [Assertions & Guards](./Defensive-Programming)          |
-| Error Formatting      | [Customization Hooks](./Error-Formatting-Customization) |
-| Caching               | [Cached Validators](./Cached-Validators)                |
+| Async Validation      | [Async](./Async-Validation)                                |
+| Conditional Schemas   | [Conditional Validation](./Conditional-Validation)         |
+| Defensive Programming | [Assertions & Guards](./Defensive-Programming)             |
+| Error Formatting      | [Customization Hooks](./Error-Formatting-Customization)    |
+| Caching               | [Cached Validators](./Cached-Validators)                   |
+| Serialization         | [Encoding and Serialization](./Encoding-and-Serialization) |
+| JSON Serialization    | [JSON Encoding and Decoding](./JSON-Encoding-and-Decoding) |
 
 ## External API Reference
 
